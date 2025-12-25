@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Silvia 💖</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- PANTALLA DE BLOQUEO (Lock Screen) -->
+    <div id="lockScreen" class="lock-screen">
+        <div class="lock-content">
+            <div class="lock-icon">🔒</div>
+            <h2 class="lock-title">Pacincia, mi amor...</h2>
+            <p class="lock-subtitle">Tu regalo se abrirá en:</p>
+            <div id="lockCountdown" class="lock-countdown">
+                <!-- Se llena con JS -->
+            </div>
+            <p class="lock-message">Falta poquito para celebrar tus 21 ✨</p>
+        </div>
+    </div>
+
+    <!-- Loader Premium -->
+    <div id="loader" class="loader">
+        <div class="loader-hearts">
+            <div class="heart-particle" style="--delay: 0s;"></div>
+            <div class="heart-particle" style="--delay: 0.2s;"></div>
+            <div class="heart-particle" style="--delay: 0.4s;"></div>
+        </div>
+        <h2 class="loader-title">Preparando algo especial...</h2>
+        <div class="loader-progress">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navegación flotante -->
+    <nav class="nav-floating" aria-label="Navegación principal">
+        <button class="nav-btn" data-section="hero" aria-label="Ir al inicio">🏠</button>
+        <button class="nav-btn" data-section="letter" aria-label="Ir a la carta">💌</button>
+        <button class="nav-btn" data-section="timeline" aria-label="Ir a la historia">📖</button>
+        <button class="nav-btn" data-section="gallery" aria-label="Ir a la galería">📸</button>
+        <button class="nav-btn" data-section="promises" aria-label="Ir a promesas">💫</button>
+        <button class="nav-btn" data-section="finale" aria-label="Ir al final">💝</button>
+    </nav>
+
+    <!-- Control de música -->
+    <button id="musicToggle" class="music-control" aria-label="Reproducir o pausar música">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </button>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="./assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Partículas de fondo -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">29 de Diciembre, 2025</div>
+                <h1 class="hero-title">
+                    <span class="title-line">Feliz Cumpleaños</span>
+                    <span class="title-name">Silvia</span>
+                </h1>
+                <p class="hero-subtitle">21 años de luz en este mundo</p>
+
+                <div class="countdown-grid">
+                    <div class="countdown-card glass-card">
+                        <div class="countdown-icon">🎂</div>
+                        <div class="countdown-label">Tu Cumpleaños</div>
+                        <div id="birthdayCounter" class="countdown-time">Calculando...</div>
+                    </div>
+                    <div class="countdown-card glass-card">
+                        <div class="countdown-icon">❤️</div>
+                        <div class="countdown-label">Nuestro Aniversario</div>
+                        <div id="anniversaryCounter" class="countdown-time">Calculando...</div>
+                    </div>
+                </div>
+
+                <div class="hero-location">
+                    <div class="location-badge">
+                        <span class="flag">🇵🇪</span>
+                        <span>Perú</span>
+                    </div>
+                    <div class="location-line"></div>
+                    <div class="location-badge">
+                        <span class="flag">🇮🇹</span>
+                        <span>Italia</span>
+                    </div>
+                </div>
+
+                <button class="cta-button" onclick="scrollToNext()">
+                    <span>Comenzar</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta Section -->
+        <section id="letter" class="section letter-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">01</span>
+                    <h2 class="section-title">Una Carta Para Ti</h2>
+                </div>
+
+                <div class="letter-container glass-card">
+                    <div class="letter-decoration">💌</div>
+                    <div class="letter-body" id="letterContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section timeline-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">02</span>
+                    <h2 class="section-title">Nuestra Historia</h2>
+                    <p class="section-subtitle">6 años de amor, pronto 7</p>
+                </div>
+
+                <div class="timeline-wrapper" id="timelineWrapper"></div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">03</span>
+                    <h2 class="section-title">Nuestros Momentos</h2>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </section>
+
+        <!-- Promises Section -->
+        <section id="promises" class="section promises-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">04</span>
+                    <h2 class="section-title">Promesas y Frases</h2>
+                </div>
+
+                <div class="promise-featured glass-card">
+                    <div class="quote-mark">"</div>
+                    <p id="featuredPromise" class="promise-text"></p>
+                    <button class="promise-btn" onclick="showRandomPromise()">
+                        <span>Siguiente promesa</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="promises-grid" id="promisesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Distance Section -->
+        <section id="distance" class="section distance-section">
+            <div class="container">
+                <div class="distance-visual glass-card">
+                    <div class="distance-point">
+                        <div class="point-pulse"></div>
+                        <div class="point-label">
+                            <span class="point-flag">🇵🇪</span>
+                            <span class="point-name">Perú</span>
+                            <span class="point-desc">Donde late mi corazón</span>
+                        </div>
+                    </div>
+
+                    <div class="distance-connection">
+                        <div class="connection-line">
+                            <div class="traveling-heart">💖</div>
+                        </div>
+                        <div class="distance-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">10,376</span>
+                                <span class="stat-label">km de distancia</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">∞</span>
+                                <span class="stat-label">amor infinito</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="distance-point">
+                        <div class="point-pulse"></div>
+                        <div class="point-label">
+                            <span class="point-flag">🇮🇹</span>
+                            <span class="point-name">Italia</span>
+                            <span class="point-desc">Donde estás tú</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="distance-message glass-card">
+                    <h3>La distancia no es nada</h3>
+                    <p>Miles de kilómetros nos separan físicamente, pero nuestros corazones están más unidos que nunca.
+                        Cada mensaje tuyo elimina la distancia. Cada videollamada me hace sentir que estás aquí, a mi
+                        lado.</p>
+                    <p>Aunque ahora estés en otro lugar dentro de Italia, <strong>siempre te encuentro</strong>. Te
+                        encuentro en mis pensamientos al despertar, en mis sueños al dormir, en cada decisión que tomo
+                        pensando en nuestro futuro.</p>
+                    <p>Esta separación es temporal. Cada día que pasa nos acerca más al momento en que estaremos juntos.
+                        Y cuando ese día llegue, cada segundo de espera habrá valido la pena.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finale Section -->
+        <section id="finale" class="section finale-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-number">05</span>
+                    <h2 class="section-title">Para Ti, Mi Amor</h2>
+                </div>
+
+                <div class="finale-content glass-card">
+                    <div class="finale-text" id="finaleText"></div>
+
+                    <div class="finale-actions">
+                        <button class="action-btn primary" onclick="downloadMemory()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Guardar este recuerdo</span>
+                        </button>
+                        <button class="action-btn secondary" onclick="launchConfetti()">
+                            <span>🎉</span>
+                            <span>¡Celebrar!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="final-question glass-card">
+                    <h3 class="question-title">Una última pregunta...</h3>
+                    <p class="question-text">¿Me prometes que seguiremos escribiendo nuestra historia juntos, día a día,
+                        hasta que podamos estar juntos de verdad?</p>
+                    <div class="question-actions">
+                        <button class="question-btn yes" onclick="handleAnswer(true)">
+                            ¡Sí, mi amor! 💕
+                        </button>
+                        <button class="question-btn no" onclick="handleAnswer(false)">
+                            Déjame pensarlo...
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal para galería -->
+    <div id="imageModal" class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <p id="modalCaption" class="modal-caption"></p>
+        </div>
+    </div>
+
+    <!-- Modal para respuesta -->
+    <div id="answerModal" class="modal">
+        <div class="modal-content answer-content glass-card">
+            <div id="answerText"></div>
+            <button class="action-btn primary" onclick="closeAnswerModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Canvas para confetti -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
